@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<!-- Added -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+<script js>src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.</script>
+ <!-- Added -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI in Sports — Frequently Asked Questions</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Added -->
+     <script>
+      $(document).ready(function(){
+     $('.slider').slider();
+$('.slider').slider({indicators: false, height: 500,interval: 2000});
+    <!-- Added collapsible initialization -->
+          $(document).ready(function(){
+    $('.collapsible').collapsible();
+  });
+        <!-- end collapsible initialization -->
+    </script>
+    <!-- Added -->
+   <style>
+    /* Smooth Scrolling & Sticky Header Offset */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Prevents sticky headers from covering target titles */
+    details.faq-item,
+    section#ask-question {
+      scroll-margin-top: 110px;
+    }
+
+    /* Accordion Custom Styling */
+    .faq-accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    details.faq-item {
+      cursor: pointer;
+      padding: 1.25rem 1.5rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    summary.faq-question {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    summary.faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    summary.faq-question::after {
+      content: '+';
+      font-size: 1.5rem;
+      color: var(--neon-cyan);
+      font-weight: 700;
+      transition: transform 0.3s ease;
+    }
+
+    details[open] summary.faq-question::after {
+      content: '−';
+      color: var(--neon-pink);
+    }
+
+    .faq-content {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      line-height: 1.6;
+    }
+
+    /* Hero Search Form */
+    .hero-search-wrapper {
+      margin-top: 1.5rem;
+      max-width: 600px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .hero-search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-hud);
+      background: rgba(5, 10, 20, 0.8);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+
+    .hero-search-input:focus {
+      outline: none;
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    }
+
+    /* Responsive Dynamic Image Sizing Classes */
+    .responsive-faq-media {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 1.25rem 0;
+    }
+
+    .img-fluid-small {
+      width: 100%;
+      max-width: clamp(160px, 30vw, 220px);
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+
+    .img-fluid-medium {
+      width: 100%;
+      max-width: clamp(240px, 50vw, 420px);
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--neon-purple);
+      box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
+    }
+
+    /* Bottom Form Layout */
+    .inquiry-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 650px) {
+      .inquiry-form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .img-fluid-small,
+      .img-fluid-medium {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- Universal Header Navigation -->
+  <header>
+    <a href="index.html" class="brand-logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="var(--neon-cyan)" stroke-width="1.5" />
+        <path d="M12 2v20M2 12h20" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1" />
+        <polygon points="13,3 7,13 12,13 11,21 17,11 12,11" fill="var(--neon-green)" />
+      </svg>
+      AI <span>IN SPORTS</span>
+    </a>
+    <nav style="background-color: rgb(10, 16, 32);" aria-label="Main Navigation">
+    <!-- Added -->
+     <div class="nav-wrapper transparent">
+<a href="#" data-target="mobile-demo" class="sidenav-trigger"><i
+class="material-icons">menu</i></a>
+<ul class="right hide-on-med-and-down">
+      <li><a href="index.html">Home</a></li>
+     <li><a href="info.html">Information</a></li>
+      <li><a href="faqs.html" class="active">FAQs</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+         </ul>
+        </div>
+        <!-- Added -->
+    </nav>
+  </header>
+
+  <!-- Sticky Category Jump Navigation -->
+  <div class="sticky-wrapper">
+    <nav style="background-color: rgb(10, 16, 32);" class="category-nav">
+      <a href="#officiating">Officiating & VAR</a>
+      <a href="#tennis">Tennis Hawkeye</a>
+      <a href="#history">AI History</a>
+      <a href="#medical">Medical AI</a>
+      <a href="#future">Future Trends</a>
+      <a href="#ask-question">Ask a Question</a>
+    </nav>
+  </div>
+<!-- Added -->
+ <div class="fixed-action-btn">
+  <a class="btn-floating btn-large" href="#top">
+    <i class="large material-icons">Top</i>
+  </a>
+</div>
+
+ 
+ <!-- Added -->
+  <!-- Hero Banner -->
+  <section class="container" style="padding-bottom: 0;">
+    <div class="glass-card hero-container glow-cyan">
+      <h1>FAQs</h1>
+      <p style="color: var(--text-muted); max-width: 750px; margin: 0 auto;">
+        Explore answers to frequently asked questions about video assistant officiating, Hawk-Eye tracking, sports medical applications, and emerging technological trends.
+      </p>
+
+      <!-- Search FAQs Form -->
+      <div class="hero-search-wrapper">
+        <form action="#search-results" method="get" class="hero-search-form">
+          <input type="search" id="faq-search" class="hero-search-input" name="q" placeholder="Enter Keyword (e.g., VAR, Hawkeye, ACL, Wearables...)" required>
+          <button type="submit" class="btn-hud">Search</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="faqs" style="max-width: 1000px;">
+
+    <div class="faq-accordion-group">
+
+      <!-- 1. OFFICIATING & VAR -->
+      <details class="glass-card glow-cyan faq-item" id="officiating" open>
+        <summary class="faq-question" style="color: var(--neon-cyan);">How does VAR work in soccer?</summary>
+        <div class="faq-content">
+          <p>
+            <strong>VAR</strong> stands for <em>Video Assisted Referee</em>, and is a way to ensure that officiating in soccer is correct in multiple facets of the game. There are two to three referees in a room with screens showing all possible camera angles of an event during a match, and when there is a discrepancy they examine the footage and communicate with the on-field referee. The most common is for offside rulings- the official on the field calls offside when the linesman has his flag up, and the referees in the VAR room look at the play to ensure the correct call was made.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            If the referees in the VAR room believe that the call on the field was incorrect, they tell the on-field center referee to stop play and walk over to the screen on the sideline, and look at what the VAR referees see in the replay room. The center referee then decides if <strong>"a clear and obvious error"</strong> was made, and if so, the call gets reversed. This process happens for things like red cards, cases of mistaken identity and fouls in the box leading to penalties.
+          </p>
+
+          <figure style="margin: 1.25rem 0;">
+            <div class="media-wrapper">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/UB9exneQ-4A?si=Ef20NmNCyKWv63ub" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem;">Overview on how Video Assistant Referee (VAR) works.</figcaption>
+          </figure>
+
+          <footer>
+            <p style="margin-bottom: 0;">
+              Official Resource:
+              <a class="media-link" href="https://www.premierleague.com/en/var" target="_blank" rel="noopener noreferrer" style="color: var(--neon-cyan); font-weight: 600;">
+                Premier League Official VAR Guidelines &rarr;
+              </a>
+            </p>
+          </footer>
+        </div>
+      </details>
+
+      <!-- 2. TENNIS HAWKEYE -->
+      <details class="glass-card glow-purple faq-item" id="tennis">
+        <summary class="faq-question" style="color: var(--neon-purple);">How does AI help in tennis?</summary>
+        <div class="faq-content">
+          <p>
+            Answer: The Hawkeye system is used to determine whether balls are in or out. Multiple cameras are used to track the flight path of the ball, and then the computer that all the cameras are connected to determines where the ball landed in relation to the line in question.
+          </p>
+          <blockquote style="border-left: 4px solid var(--neon-purple); padding-left: 1rem; margin: 1rem 0; font-style: italic; color: rgba(255, 255, 255, 0.85); background: rgba(0, 0, 0, 0.3); padding: 0.75rem 1rem; border-radius: 0 4px 4px 0;">
+            "Processes the video in real-time, and tracks the path of the tennis ball on each camera."
+          </blockquote>
+          <p>
+            The computer combines all the cameras to create an accurate three-dimensional representation of how the ball traveled. When the ball is deemed to be out by the computer, it makes a noise, signifying the call. Players have two challenges of the ruling, but it is highly effective in its decisions and is not often overturned.
+          </p>
+
+          <footer>
+            <p style="margin-bottom: 0;">
+              Learn more:
+              <a class="media-link" href="https://www.topendsports.com/sport/tennis/hawkeye.htm" target="_blank" rel="noopener noreferrer" style="color: var(--neon-purple); font-weight: 600;">
+                Hawk-Eye Tennis Technology Explained &rarr;
+              </a>
+            </p>
+          </footer>
+        </div>
+      </details>
+
+      <!-- 3. AI HISTORY -->
+      <details class="glass-card glow-pink faq-item" id="history">
+        <summary class="faq-question" style="color: var(--neon-pink);">When was the first AI/computer used in sports?</summary>
+        <div class="faq-content">
+          <p>
+            Most historians point to <strong>Deep Blue</strong>, the chess-playing supercomputer built by IBM. In 1997, Deep Blue made history by defeating world chess champion Garry Kasparov.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            This victory demonstrated that computers could master complex strategic games and laid the groundwork for modern sports analytics as well as platforms like Chess.com, which feature AI "bots" tuned across various skill levels.
+          </p>
+
+          <footer>
+            <p style="margin-bottom: 0;">
+              Historical Reference:
+              <a class="media-link" href="https://library.olympics.com/redirect_TROVBSYVQULSZAYWJVN2MF35LAOQQBBSF7F52OZVKV2TMN5Q4FJA====/default/zoom-ai-in-sport.aspx?lg=en-GB" target="_blank" rel="noopener noreferrer" style="color: var(--neon-pink); font-weight: 600;">
+                Olympic Library Archive on AI in Sport &rarr;
+              </a>
+            </p>
+          </footer>
+        </div>
+      </details>
+
+      <!-- 4. MEDICAL AI -->
+      <details class="glass-card glow-cyan faq-item" id="medical">
+        <summary class="faq-question" style="color: var(--neon-cyan);">How can AI be used medically in sports?</summary>
+        <div class="faq-content">
+          <p>
+            AI can be used to predict injury, assist surgeons in operations and help students prepare for real-life situations. Some hospitals and medical associations can train AI to <em>“identify and recognize patterns in images”</em>, which can help detect things like fractures, tumors and muscle or ligament tears.
+          </p>
+
+          <div class="responsive-faq-media">
+            <img src="aisports2.jpeg" alt="Medical AI Sports Application" class="img-fluid-small">
+            <div style="flex: 1; min-width: 220px;">
+              <p style="margin-bottom: 0;">
+                It can even be used for placement of surgical devices and implants, which is very important for sport-related injuries. It can make surgeries more efficient and effective, as the AI can be trained to know the exact process for many kinds of injuries, especially ACL tears, which are common in many sports such as football, basketball and soccer.
+              </p>
+            </div>
+          </div>
+
+          <footer>
+            <p style="margin-bottom: 0;">
+              Medical Journal Update:
+              <a class="media-link" href="https://www.sportsmed.org/membership/sports-medicine-update/fall-2024/the-ai-revolution-is-already-here-transforming-orthopedics-in-2024-and-beyond" target="_blank" rel="noopener noreferrer" style="color: var(--neon-cyan); font-weight: 600;">
+                The AI Revolution Transforming Orthopedics (2024) &rarr;
+              </a>
+            </p>
+          </footer>
+        </div>
+      </details>
+
+      <!-- 5. FUTURE TRENDS -->
+      <details class="glass-card glow-purple faq-item" id="future">
+        <summary class="faq-question" style="color: var(--neon-purple);">What does the future of AI look like in sports?</summary>
+        <div class="faq-content">
+          <p>The future of AI in sports points to three things happening. First: it will be used to enhance coaching. It will help make tactics more creative and “refine decision-making in real time” to help coaches react to situations in games in the most accurate way possible.</p>
+          <p style="margin-top: 0.75rem;">Second: it will reshape how teams build rosters. Analytics in sport are growing, and AI will only accelerate this process: the days of Moneyball-style analytics and data are long gone. AI is making it easier for teams to find diamonds in the rough.</p>
+          <p style="margin-top: 0.75rem;">Finally, third: it will enhance the fan experience. We can look at Manchester City’s fan-designed third kit for the 2026/27 season, which was made with the help of AI. Sports are <em>"becoming a canvas for immersive, personalized experiences"</em>, of which AI is developing new ones every day.</p>
+
+          <figure style="margin: 1.5rem 0; text-align: center;">
+            <img src="citythird.jpeg" alt="Athletes wearing sports kit inspired by modern design and performance technology" class="img-fluid-medium">
+            <figcaption style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Manchester City's fan-designed third shirt for the 2026/27 season, partially designed by AI.</figcaption>
+          </figure>
+
+          <footer>
+            <p style="margin-bottom: 0;">
+              Trend Analysis:
+              <a class="media-link" href="https://www.thefuturelaboratory.com/blog/the-future-of-sport-and-ai-2025" target="_blank" rel="noopener noreferrer" style="color: var(--neon-purple); font-weight: 600;">
+                The Future Laboratory: Sport and AI Report &rarr;
+              </a>
+            </p>
+          </footer>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- 6. ASK A QUESTION -->
+    <!-- Collapsible feature added to form section -->
+   <section id="ask-question" class="glass-card glow-cyan" style="padding: 2.5rem; border-radius: 12px;">
+  <ul class="collapsible" style="border: none; box-shadow: none; margin: 0;">
+    <li>
+      <!-- Clickable Header -->
+      <div class="collapsible-header" style="display: block; text-align: center; background: transparent; border-bottom: none; padding: 0; cursor: pointer;">
+        <h2 style="color: var(--neon-cyan); margin-top: 0;">
+          Have a Question? <span style="font-size: 1rem; vertical-align: middle;">&#9662;</span>
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 0;">
+          Click to fill out the inquiry form and get in touch with our team!
+        </p>
+      </div>
+
+      <!-- Collapsible Form Body -->
+      <div class="collapsible-body" style="border-bottom: none; padding: 1.5rem 0 0 0;">
+        <form action="/submit-question" method="post" class="hud-form">
+          <fieldset style="border: 1px solid var(--border-hud); border-radius: 8px; padding: 1.5rem; background: rgba(0, 0, 0, 0.2);">
+            <legend style="font-family: var(--font-heading); font-weight: bold; padding: 0 0.5rem; color: var(--neon-cyan);">Inquiry Form</legend>
+
+            <div class="inquiry-form-grid" style="margin-top: 0.5rem;">
+              <div>
+                <label for="user-name" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Full Name *</label>
+                <input type="text" id="user-name" name="fullname" placeholder="Jane Doe" required>
+              </div>
+
+              <div>
+                <label for="user-email" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Email Address *</label>
+                <input type="email" id="user-email" name="email" placeholder="jane@example.com" required>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <label for="topic" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Topic Category *</label>
+              <select id="topic" name="topic" class="browser-default" required>
+                <option value="" disabled selected>Select a topic...</option>
+                <option value="officiating">Officiating &amp; VAR</option>
+                <option value="tennis">Court Systems &amp; Hawkeye</option>
+                <option value="medical">Medical &amp; Orthopedics</option>
+                <option value="future">Future Trends</option>
+                <option value="other">Other / General</option>
+              </select>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <label for="question" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Your Question *</label>
+              <textarea id="question" name="question" rows="4" placeholder="Describe your question in detail..." required></textarea>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <button type="submit" class="btn-hud btn-green" style="width: 100%; max-width: 300px;">Submit Inquiry</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </li>
+  </ul>
+</section>
+<!-- end new collapsible section -->
+  </main>
+  <!-- Script to Auto-Expand Accordions When Jump Links Are Clicked -->
+  <script>
+    function openTargetAccordion() {
+      const hash = window.location.hash;
+      if (hash) {
+        const targetElement = document.querySelector(hash);
+        if (targetElement && targetElement.tagName === 'DETAILS') {
+          targetElement.open = true;
+        }
+      }
+    }
+    window.addEventListener('hashchange', openTargetAccordion);
+    window.addEventListener('DOMContentLoaded', openTargetAccordion);
+  </script>
+<footer style="background-color: rgb(10, 16, 32);" class="page-footer">
+          <div class="container">
+            <div class="row">
+              <div class="col l6 s12">
+                <h5 class="white-text">AI in Sports</h5>
+                <p class="grey-text text-lighten-4">Access our other pages here.</p>
+              </div>
+              <div class="col l4 offset-l2 s12">
+                <h5 class="white-text">Links</h5>
+                <!-- Added -->
+        <table>
+        <thead>
+          <tr>
+              <th>Page</th>
+              <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Home</td>
+            <td><a class="grey-text text-lighten-3" href="index.html">Click here</a></td>
+          </tr>
+          <tr>
+            <td>Information</td>
+            <td><a class="grey-text text-lighten-3" href="info.html">Click here</a></td>
+          </tr>
+          <tr>
+            <td>About Us</td>
+            <td><a class="grey-text text-lighten-3" href="about.html">Click here</a></td>
+          </tr>
+          <tr>
+              <td>Contact Us</td>
+              <td><a class="grey-text text-lighten-3" href="contact.html">Click here</a></td>
+          </tr>
+        </tbody>
+      </table>
+             <!-- Added -->
+              </div>
+            </div>
+          </div>
+          <div class="footer-copyright">
+            <div class="container">
+            © 2026 AI in Sports
+            <a class="grey-text text-lighten-4 right" href="#!">More Links</a>
+            </div>
+          </div>
+        </footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script>
+  $(document).ready(function(){
+    $('.collapsible').collapsible();
+  });
+</script>
+</body>
+
+</html>
