@@ -1,212 +1,584 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - AI in Sports</title>
-  <!-- Material Icons & Materialize CSS CDN -->
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-  <!-- Jake's Shared Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact AI In Sports for innovative tech solutions in sports analytics and strategy.">
+    <title>Contact Us | AI In Sports</title>
 
-  <style>
-    /* Only necessary for window height sized blocks. */
-    html, body {
-      height: 100%;
-    }
+    <!-- Materialize CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 
-    /* Ensures the pushpin card keeps a clean width when fixed */
-    .pushpin-demo-nav {
-      z-index: 900;
-    }
-    .pin-top {
-      position: relative;
-    }
-    .pin-bottom {
-      position: relative;
-    }
-    .pinned {
-      position: fixed !important;
-      width: 280px;
-    }
-    @media only screen and (max-width: 600px) {
-      .pinned {
-        position: static !important;
-        width: 100%;
-      }
-    }
-  </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050a14;
+            --neon-cyan: #00f0ff;
+            --cyan-glow: #00f0ff;
+            --neon-purple: #b829ea;
+            --neon-green: #39ff14;
+            --text-main: #f0f4f8;
+            --text-muted: #94a3b8;
+        }
+
+        /* Only necessary for window height sized blocks. */
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Cyber Grid Background Layer */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 5%;
+            background: rgba(5, 10, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: var(--neon-cyan);
+        }
+
+        /* Prevent Materialize global resets from overriding header and navigation styles */
+        nav,
+        header nav {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            height: auto !important;
+            line-height: normal !important;
+            width: auto !important;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        header nav a {
+            line-height: normal !important;
+            height: auto !important;
+            padding: 0.35rem 0.6rem !important;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        header nav a:hover,
+        header nav a.active {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* Main Container & Two-Column Grid */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glassmorphism & HUD Cards */
+        .glass-card,
+        .hud-card {
+            background: rgba(10, 18, 34, 0.75);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 240, 255, 0.28);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-container h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 0 0 0.75rem 0;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+        }
+
+        .hud-card h2,
+        .hud-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-top: 0;
+        }
+
+        .glow-cyan {
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.14);
+        }
+
+        .glow-purple {
+            border-color: rgba(184, 41, 234, 0.45);
+            box-shadow: 0 0 22px rgba(184, 41, 234, 0.16);
+        }
+
+        /* Pushpin Quick-Nav Telemetry Bar */
+        .pushpin-demo-nav {
+            z-index: 950;
+            width: 100%;
+            background: rgba(5, 10, 20, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .pushpin-demo-nav.pinned {
+            left: 0;
+            right: 0;
+            border-radius: 0;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            border-bottom: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+        }
+
+        .pushpin-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .pin-status {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+            color: var(--neon-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pin-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            box-shadow: 0 0 8px var(--neon-green);
+            display: inline-block;
+        }
+
+        .pin-links {
+            display: flex;
+            gap: 1.25rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pin-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        .pin-links a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+        }
+
+        /* Micro-Card Container Styling for Form Fields */
+        .field-card {
+            background: rgba(5, 10, 20, 0.7);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .field-card:focus-within {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
+            background: rgba(5, 10, 20, 0.9);
+        }
+
+        .field-card label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--cyan-glow);
+            margin-bottom: 0.45rem;
+        }
+
+        .field-card input,
+        .field-card select,
+        .field-card textarea {
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            margin-bottom: 0 !important;
+            padding: 0.65rem 0.85rem !important;
+            background: rgba(0, 0, 0, 0.45) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            border-radius: 4px !important;
+            color: #ffffff !important;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            height: auto !important;
+        }
+
+        .field-card select option {
+            background: #0a1222;
+            color: #ffffff;
+        }
+
+        .field-card input:focus,
+        .field-card select:focus,
+        .field-card textarea:focus {
+            outline: none !important;
+            border-color: var(--neon-cyan) !important;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.35) !important;
+        }
+
+        /* Neon Submit Button */
+        .btn-hud {
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.2), rgba(184, 41, 234, 0.25));
+            border: 1px solid var(--neon-cyan);
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.95rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-hud:hover {
+            background: var(--neon-cyan);
+            color: #050a14;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.75);
+        }
+
+        /* Detail Cards for Office Info */
+        .detail-card {
+            background: rgba(5, 10, 20, 0.7);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .detail-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        .detail-card h4 {
+            font-size: 0.85rem;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyan-glow);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-card p {
+            margin: 0;
+            font-size: 1rem;
+            color: #e0e0e0;
+        }
+
+        /* Scroll to Top Button Styling */
+        .scroll-to-top-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(10, 15, 30, 0.85);
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-to-top-btn:hover {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .scroll-to-top-btn svg {
+            stroke: var(--neon-cyan);
+            transition: stroke 0.3s ease;
+        }
+
+        .scroll-to-top-btn:hover svg {
+            stroke: #050a14;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.75rem 1rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            background: rgba(5, 10, 20, 0.85);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+    </style>
 </head>
-<body>
 
-  <!-- Navigation Bar -->
-  <header>
-    <nav class="blue-grey darken-4">
-      <div class="nav-wrapper container">
-        <a href="index.html" class="brand-logo">AI Sports</a>
-        <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
-        <ul class="right hide-on-med-and-down">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="info.html">Info</a></li>
-          <li><a href="faqs.html">FAQs</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li class="active"><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-    </nav>
-    <ul class="sidenav" id="mobile-nav">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="info.html">Info</a></li>
-      <li><a href="faqs.html">FAQs</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li class="active"><a href="contact.html">Contact Us</a></li>
-    </ul>
-  </header>
+<body id="top">
 
-  <!-- Main Content: Contact Form + Pinned Sidebar -->
-  <main class="container" style="margin-top: 40px; margin-bottom: 60px;">
-    <!-- Target container that defines the top and bottom boundaries for the Pushpin -->
-    <div id="contact-main-section" class="row">
-      
-      <!-- Left Column: Contact Form -->
-      <div class="col s12 m7 l8">
-        <div class="card z-depth-2">
-          <div class="card-content">
-            <span class="card-title center-align">Get in Touch</span>
-            <p class="center-align grey-text text-darken-1" style="margin-bottom: 25px;">
-              Have questions or feedback about AI in modern sports? Send us a message below.
-            </p>
+    <!-- Cyber Grid Background Layer -->
+    <div class="cyber-grid"></div>
 
-            <!-- Formspree Submission Form -->
-            <form action="https://formspree.io/f/xoeelbae" method="POST">
-              <div class="input-field">
-                <i class="material-icons prefix">account_circle</i>
-                <input id="name" name="name" type="text" class="validate" required>
-                <label for="name">Your Name</label>
-              </div>
+    <!-- Header Navigation -->
+    <header>
+        <a href="index.html" class="brand-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="var(--neon-cyan)" stroke-width="1.5" />
+                <path d="M12 2v20M2 12h20" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1" />
+                <polygon points="13,3 7,13 12,13 11,21 17,11 12,11" fill="var(--neon-green)" />
+            </svg>
+            AI <span>IN SPORTS</span>
+        </a>
+        <nav aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="info.html">Information</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
 
-              <div class="input-field">
-                <i class="material-icons prefix">email</i>
-                <input id="email" name="_replyto" type="email" class="validate" required>
-                <label for="email">Email Address</label>
-              </div>
-
-              <div class="input-field">
-                <i class="material-icons prefix">mode_edit</i>
-                <textarea id="message" name="message" class="materialize-textarea" required style="min-height: 150px;"></textarea>
-                <label for="message">Message</label>
-              </div>
-
-              <div class="center-align" style="margin-top: 30px;">
-                <button class="btn waves-effect waves-light blue-grey darken-3" type="submit">
-                  Submit <i class="material-icons right">send</i>
-                </button>
-              </div>
-            </form>
-          </div>
+    <!-- Page Banner Hero Card -->
+    <section class="container" style="padding-bottom: 0;">
+        <div class="glass-card hero-container glow-cyan" style="text-align: center;">
+            <h1>Get in Touch</h1>
+            <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto; font-size: 1.1rem;">Have questions about AI in sports? Send telemetry or submit general inquiries to our research lab team.</p>
         </div>
-      </div>
+    </section>
 
-      <!-- Right Column: Pushpin Quick Contact Info Card -->
-      <div class="col s12 m5 l4">
-        <div class="pushpin-demo-nav" data-target="contact-main-section">
-          <div class="card blue-grey darken-3 white-text z-depth-2">
-            <div class="card-content">
-              <span class="card-title"><i class="material-icons left">sports_score</i>Game Plan</span>
-              <p class="grey-text text-lighten-3" style="margin-bottom: 15px;">
-                Want to collaborate on sports analytics or have a question about our research?
-              </p>
-              <div class="divider blue-grey lighten-1" style="margin-bottom: 15px;"></div>
-              <p style="margin-bottom: 10px;">
-                <i class="material-icons tiny left" style="margin-top: 4px;">schedule</i>
-                <strong>Response Time:</strong> Within 24 hrs
-              </p>
-              <p style="margin-bottom: 10px;">
-                <i class="material-icons tiny left" style="margin-top: 4px;">location_on</i>
-                <strong>HQ:</strong> Oxford, OH (IMS 222)
-              </p>
-              <p>
-                <i class="material-icons tiny left" style="margin-top: 4px;">forum</i>
-                <strong>Topics:</strong> Computer Vision, Wearables, Predictive Stats
-              </p>
+    <!-- Main Content: Pushpin Telemetry Bar, Form & Map -->
+    <main id="contact-section-target" class="container">
+
+        <!-- Materialize Pushpin Component: Pinned Comms & Quick-Jump Bar -->
+        <div class="pushpin-demo-nav" data-target="contact-section-target">
+            <div class="pushpin-inner">
+                <div class="pin-status">
+                    <span class="pin-dot"></span>
+                    COMMS CHANNEL: ACTIVE // OXFORD LAB
+                </div>
+                <div class="pin-links">
+                    <a href="#contact-form">Message Form</a>
+                    <a href="#office-details">Office Info</a>
+                    <a href="#campus-map">Campus Map</a>
+                </div>
             </div>
-            <div class="card-action blue-grey darken-4">
-              <a href="faqs.html" class="light-blue-text text-lighten-3">Check FAQs First</a>
-            </div>
-          </div>
         </div>
-      </div>
 
-    </div>
-  </main>
+        <div class="grid-2">
 
-  <!-- =============================================================== -->
-  <!-- SPRINT 2 REQUIREMENT: Materialize Component - Floating Action Button -->
-  <!-- =============================================================== -->
-  <div class="fixed-action-btn">
-    <a class="btn-floating btn-large blue-grey darken-3">
-      <i class="large material-icons">help_outline</i>
+            <!-- Contact Form Main Card -->
+            <div id="contact-form" class="hud-card glow-cyan">
+                <h2 style="color: var(--cyan-glow); margin-bottom: 0.5rem;">Send Us a Message</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.75rem;">Fill out the form below and our team will get back to you shortly.</p>
+
+                <!-- FormSubmit Integration -->
+                <form action="https://formspree.io/f/xwlvownl" method="POST" class="hud-form">
+
+                    <!-- Hidden FormSubmit Configuration options -->
+                    <input type="hidden" name="_subject" value="New Inquiry - AI In Sports Website">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <!-- Field Card 1: Full Name -->
+                    <div class="field-card">
+                        <label for="name">Full Name <span style="color: var(--cyan-glow);">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="e.g., Alex Johnson" required>
+                    </div>
+
+                    <!-- Field Card 2: Email Address -->
+                    <div class="field-card">
+                        <label for="email">Email Address <span style="color: var(--cyan-glow);">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="e.g., alex@example.com" required>
+                    </div>
+
+                    <!-- Field Card 3: Area of Interest -->
+                    <div class="field-card">
+                        <label for="interest">Area of Interest</label>
+                        <select id="interest" name="interest">
+                            <option value="Artificial Intelligence">Artificial Intelligence / GenAI</option>
+                            <option value="Sports Analytics">Sports Analytics & Data</option>
+                            <option value="Performance Tech">Performance & Athlete Tech</option>
+                            <option value="General Inquiry">General Tech Strategy</option>
+                        </select>
+                    </div>
+
+                    <!-- Field Card 4: Message -->
+                    <div class="field-card">
+                        <label for="message">Your Message <span style="color: var(--cyan-glow);">*</span></label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us about your project or inquiry..." required></textarea>
+                    </div>
+
+                    <!-- Submit Button Card -->
+                    <button type="submit" class="btn-hud waves-effect waves-light" style="width: 100%; margin-top: 0.5rem;">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Contact Information & Map Section -->
+            <div>
+                <!-- Office Details Outer Card -->
+                <div id="office-details" class="hud-card glow-purple" style="margin-bottom: 1.5rem;">
+                    <h3 style="color: var(--neon-purple); margin-bottom: 1.25rem;">Office Details</h3>
+
+                    <!-- Mini Card 1: Address -->
+                    <div class="detail-card">
+                        <h4>Location</h4>
+                        <p>High St & Campus Ave, Oxford, OH 45056</p>
+                    </div>
+
+                    <!-- Mini Card 2: Email -->
+                    <div class="detail-card">
+                        <h4>Direct Email</h4>
+                        <p>contact@aiinsports.com</p>
+                    </div>
+
+                    <!-- Mini Card 3: Operating Hours -->
+                    <div class="detail-card">
+                        <h4>Research Hours</h4>
+                        <p>Mon – Fri, 9:00 AM – 5:00 PM EST</p>
+                    </div>
+                </div>
+
+                <!-- Google Map Embed Card -->
+                <div id="campus-map" class="hud-card glow-cyan" style="padding: 0.75rem;">
+                    <iframe title="Office Location Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12351.455486580665!2d-84.74312643593368!3d39.50868777717462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88402773418e2fe7%3A0xe67db5cfb1a8d052!2sMiami%20University!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="300" style="border:0; border-radius: 6px; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <a href="#top" class="scroll-to-top-btn" aria-label="Scroll to top">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
     </a>
-    <ul>
-      <li><a href="faqs.html" class="btn-floating light-blue"><i class="material-icons">question_answer</i></a></li>
-      <li><a href="info.html" class="btn-floating teal"><i class="material-icons">info_outline</i></a></li>
-    </ul>
-  </div>
 
-  <!-- Footer -->
-  <footer class="page-footer blue-grey darken-4">
-    <div class="container">
-      <div class="row">
-        <div class="col l6 s12">
-          <h5 class="white-text">AI in Sports</h5>
-          <p class="grey-text text-lighten-4">Exploring analytical tracking, vision tech, and automation in sports.</p>
-        </div>
-        <div class="col l4 offset-l2 s12">
-          <h5 class="white-text">Pages</h5>
-          <ul>
-            <li><a class="grey-text text-lighten-3" href="index.html">Home</a></li>
-            <li><a class="grey-text text-lighten-3" href="faqs.html">FAQs</a></li>
-            <li><a class="grey-text text-lighten-3" href="contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-copyright">
-      <div class="container center-align">
-        © 2026 IMS 222 Team Project
-      </div>
-    </div>
-  </footer>
+    <!-- Universal Footer -->
+    <footer>
+        <p>© 2026 AI in Sports Research Lab | Miami University, Oxford, OH</p>
+    </footer>
 
-  <!-- jQuery CDN (Required for your $ pushpin script) -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <!-- Materialize JavaScript -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-  
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Initialize Mobile Menu
-      var sidenavs = document.querySelectorAll('.sidenav');
-      M.Sidenav.init(sidenavs);
+    <!-- jQuery CDN (Required for your $ pushpin script) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Materialize JavaScript CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 
-      // Initialize Floating Action Button
-      var fabs = document.querySelectorAll('.fixed-action-btn');
-      M.FloatingActionButton.init(fabs);
-    });
-
-    // Initialize Pushpin Component
-    $(document).ready(function() {
-      $('.pushpin-demo-nav').each(function() {
-        var $this = $(this);
-        var $target = $('#' + $(this).attr('data-target'));
-        $this.pushpin({
-          top: $target.offset().top,
-          bottom: $target.offset().top + $target.outerHeight() - $this.height(),
-          offset: 20
+    <!-- Materialize Toast & Pushpin Component Triggers -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var form = document.querySelector('.hud-form');
+            if (form) {
+                form.addEventListener('submit', function() {
+                    M.toast({ html: 'Transmitting message to research lab...', displayLength: 4000 });
+                });
+            }
         });
-      });
-    });
-  </script>
+
+        $(document).ready(function() {
+            $('.pushpin-demo-nav').each(function() {
+                var $this = $(this);
+                var $target = $('#' + $(this).attr('data-target'));
+                $this.pushpin({
+                    top: $target.offset().top,
+                    bottom: $target.offset().top + $target.outerHeight() - $this.height()
+                });
+            });
+        });
+    </script>
+
 </body>
+
 </html>
