@@ -2,10 +2,10 @@
 <html lang="en">
 
 <head>
-<!-- Added -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-<script js>src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.</script>
- <!-- Added -->
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI in Sports — Frequently Asked Questions</title>
@@ -13,19 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Added -->
-     <script>
-      $(document).ready(function(){
-     $('.slider').slider();
-$('.slider').slider({indicators: false, height: 500,interval: 2000});
-    <!-- Added collapsible initialization -->
-          $(document).ready(function(){
-    $('.collapsible').collapsible();
-  });
-        <!-- end collapsible initialization -->
-    </script>
-    <!-- Added -->
-   <style>
+
+  <style>
     /* Smooth Scrolling & Sticky Header Offset */
     html {
       scroll-behavior: smooth;
@@ -35,6 +24,38 @@ $('.slider').slider({indicators: false, height: 500,interval: 2000});
     details.faq-item,
     section#ask-question {
       scroll-margin-top: 110px;
+    }
+
+    /* Keep category jump links visible without sticky scrolling or horizontal scrollbar */
+    .sticky-wrapper {
+      position: static !important;
+      overflow: visible !important;
+    }
+
+    .category-nav {
+      position: static !important;
+      overflow-x: visible !important;
+      overflow-y: visible !important;
+      white-space: normal !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      height: auto !important;
+      line-height: normal !important;
+      padding: 0.85rem 1rem !important;
+    }
+
+    .category-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-nav a {
+      float: none !important;
+      height: auto !important;
+      line-height: normal !important;
+      padding: 0.35rem 0.65rem !important;
     }
 
     /* Accordion Custom Styling */
@@ -103,19 +124,29 @@ $('.slider').slider({indicators: false, height: 500,interval: 2000});
 
     .hero-search-input {
       flex: 1;
-      padding: 0.75rem 1rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-hud);
-      background: rgba(5, 10, 20, 0.8);
-      color: #ffffff;
+      padding: 0.75rem 1rem !important;
+      border-radius: 4px !important;
+      border: 1px solid var(--border-hud) !important;
+      background: rgba(5, 10, 20, 0.8) !important;
+      color: #ffffff !important;
       font-family: var(--font-body);
       font-size: 1rem;
+      margin-bottom: 0 !important;
+      height: auto !important;
+      box-sizing: border-box !important;
     }
 
     .hero-search-input:focus {
       outline: none;
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+      border-color: var(--neon-cyan) !important;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.5) !important;
+    }
+
+    #search-status {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--neon-cyan);
+      min-height: 1.4em;
     }
 
     /* Responsive Dynamic Image Sizing Classes */
@@ -156,6 +187,18 @@ $('.slider').slider({indicators: false, height: 500,interval: 2000});
       .inquiry-form-grid {
         grid-template-columns: 1fr;
       }
+
+      .img-fluid-small,
+      .img-fluid-medium {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+    }
+    
+    @media (max-width: 650px) {
+      .inquiry-form-grid {
+        grid-template-columns: 1fr;
+      }
       
       .img-fluid-small,
       .img-fluid-medium {
@@ -163,6 +206,40 @@ $('.slider').slider({indicators: false, height: 500,interval: 2000});
         margin: 0 auto;
       }
     }
+
+    /* Scroll to Top Button Styling */
+    .scroll-to-top-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(10, 15, 30, 0.85);
+      border: 1px solid var(--neon-cyan, #00f0ff);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .scroll-to-top-btn:hover {
+      background: var(--neon-cyan, #00f0ff);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+      transform: translateY(-3px);
+    }
+
+    .scroll-to-top-btn svg {
+      stroke: var(--neon-cyan, #00f0ff);
+      transition: stroke 0.3s ease;
+    }
+
+    .scroll-to-top-btn:hover svg {
+      stroke: #050a14;
+    } 
   </style>
 </head>
 
@@ -170,35 +247,27 @@ $('.slider').slider({indicators: false, height: 500,interval: 2000});
 
   <!-- Universal Header Navigation -->
   <header>
-    <a href="index.html" class="brand-logo">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="10" stroke="var(--neon-cyan)" stroke-width="1.5" />
-        <path d="M12 2v20M2 12h20" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1" />
-        <polygon points="13,3 7,13 12,13 11,21 17,11 12,11" fill="var(--neon-green)" />
-      </svg>
-      AI <span>IN SPORTS</span>
-    </a>
-    <nav style="background-color: rgb(10, 16, 32);" aria-label="Main Navigation">
-    <!-- Added -->
-     <div class="nav-wrapper transparent">
-<a href="#" data-target="mobile-demo" class="sidenav-trigger"><i
-class="material-icons">menu</i></a>
-<ul class="right hide-on-med-and-down">
-      <li><a href="index.html">Home</a></li>
-     <li><a href="info.html">Information</a></li>
-      <li><a href="faqs.html" class="active">FAQs</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="contact.html">Contact</a></li>
-         </ul>
-        </div>
-        <!-- Added -->
-    </nav>
-  </header>
-
-  <!-- Sticky Category Jump Navigation -->
+  <a href="index.html" class="brand-logo">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="10" stroke="var(--neon-cyan)" stroke-width="1.5" />
+      <path d="M12 2v20M2 12h20" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1" />
+      <polygon points="13,3 7,13 12,13 11,21 17,11 12,11" fill="var(--neon-green)" />
+    </svg>
+    AI <span>IN SPORTS</span>
+  </a>
+  <nav aria-label="Main Navigation">
+    <a href="index.html">Home</a>
+    <a href="info.html">Information</a>
+    <a href="faqs.html" class="active">FAQs</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+ 
+  <!-- Category Jump Navigation (Non-scrolling & Non-sticky) -->
   <div class="sticky-wrapper">
-    <nav style="background-color: rgb(10, 16, 32);" class="category-nav">
-      <a href="#officiating">Officiating & VAR</a>
+    <nav style="background-color: rgb(10, 16, 32);" class="category-nav" aria-label="FAQ Categories">
+      <a href="#officiating">Officiating &amp; VAR</a>
       <a href="#tennis">Tennis Hawkeye</a>
       <a href="#history">AI History</a>
       <a href="#medical">Medical AI</a>
@@ -206,15 +275,7 @@ class="material-icons">menu</i></a>
       <a href="#ask-question">Ask a Question</a>
     </nav>
   </div>
-<!-- Added -->
- <div class="fixed-action-btn">
-  <a class="btn-floating btn-large" href="#top">
-    <i class="large material-icons">Top</i>
-  </a>
-</div>
 
- 
- <!-- Added -->
   <!-- Hero Banner -->
   <section class="container" style="padding-bottom: 0;">
     <div class="glass-card hero-container glow-cyan">
@@ -225,10 +286,12 @@ class="material-icons">menu</i></a>
 
       <!-- Search FAQs Form -->
       <div class="hero-search-wrapper">
-        <form action="#search-results" method="get" class="hero-search-form">
-          <input type="search" id="faq-search" class="hero-search-input" name="q" placeholder="Enter Keyword (e.g., VAR, Hawkeye, ACL, Wearables...)" required>
+        <form id="faq-search-form" class="hero-search-form">
+          <input type="search" id="faq-search" class="hero-search-input" name="q" placeholder="Enter Keyword (e.g., VAR, Hawkeye, ACL, Deep Blue...)" aria-label="Search FAQs">
           <button type="submit" class="btn-hud">Search</button>
+          <button type="button" id="faq-clear-btn" class="btn-hud" style="display: none;">Clear</button>
         </form>
+        <p id="search-status" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -368,68 +431,93 @@ class="material-icons">menu</i></a>
     </div>
 
     <!-- 6. ASK A QUESTION -->
-    <!-- Collapsible feature added to form section -->
-   <section id="ask-question" class="glass-card glow-cyan" style="padding: 2.5rem; border-radius: 12px;">
-  <ul class="collapsible" style="border: none; box-shadow: none; margin: 0;">
-    <li>
-      <!-- Clickable Header -->
-      <div class="collapsible-header" style="display: block; text-align: center; background: transparent; border-bottom: none; padding: 0; cursor: pointer;">
-        <h2 style="color: var(--neon-cyan); margin-top: 0;">
-          Have a Question? <span style="font-size: 1rem; vertical-align: middle;">&#9662;</span>
-        </h2>
-        <p style="color: var(--text-muted); margin-bottom: 0;">
-          Click to fill out the inquiry form and get in touch with our team!
-        </p>
-      </div>
+    <section id="ask-question" class="glass-card glow-cyan" style="padding: 2.5rem; border-radius: 12px;">
+      <ul class="collapsible" style="border: none; box-shadow: none; margin: 0;">
+        <li>
+          <!-- Clickable Header -->
+          <div class="collapsible-header" style="display: block; text-align: center; background: transparent; border-bottom: none; padding: 0; cursor: pointer;">
+            <h2 style="color: var(--neon-cyan); margin-top: 0;">
+              Have a Question? <span style="font-size: 1rem; vertical-align: middle;">&#9662;</span>
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 0;">
+              Click to fill out the inquiry form and get in touch with our team!
+            </p>
+          </div>
 
-      <!-- Collapsible Form Body -->
-      <div class="collapsible-body" style="border-bottom: none; padding: 1.5rem 0 0 0;">
-        <form action="/submit-question" method="post" class="hud-form">
-          <fieldset style="border: 1px solid var(--border-hud); border-radius: 8px; padding: 1.5rem; background: rgba(0, 0, 0, 0.2);">
-            <legend style="font-family: var(--font-heading); font-weight: bold; padding: 0 0.5rem; color: var(--neon-cyan);">Inquiry Form</legend>
+          <!-- Collapsible Form Body -->
+          <div class="collapsible-body" style="border-bottom: none; padding: 1.5rem 0 0 0;">
+            <form action="/submit-question" method="post" class="hud-form">
+              <fieldset style="border: 1px solid var(--border-hud); border-radius: 8px; padding: 1.5rem; background: rgba(0, 0, 0, 0.2);">
+                <legend style="font-family: var(--font-heading); font-weight: bold; padding: 0 0.5rem; color: var(--neon-cyan);">Inquiry Form</legend>
 
-            <div class="inquiry-form-grid" style="margin-top: 0.5rem;">
-              <div>
-                <label for="user-name" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Full Name *</label>
-                <input type="text" id="user-name" name="fullname" placeholder="Jane Doe" required>
-              </div>
+                <div class="inquiry-form-grid" style="margin-top: 0.5rem;">
+                  <div>
+                    <label for="user-name" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Full Name *</label>
+                    <input type="text" id="user-name" name="fullname" placeholder="Jane Doe" required>
+                  </div>
 
-              <div>
-                <label for="user-email" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Email Address *</label>
-                <input type="email" id="user-email" name="email" placeholder="jane@example.com" required>
-              </div>
-            </div>
+                  <div>
+                    <label for="user-email" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Email Address *</label>
+                    <input type="email" id="user-email" name="email" placeholder="jane@example.com" required>
+                  </div>
+                </div>
 
-            <div style="margin-top: 1rem;">
-              <label for="topic" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Topic Category *</label>
-              <select id="topic" name="topic" class="browser-default" required>
-                <option value="" disabled selected>Select a topic...</option>
-                <option value="officiating">Officiating &amp; VAR</option>
-                <option value="tennis">Court Systems &amp; Hawkeye</option>
-                <option value="medical">Medical &amp; Orthopedics</option>
-                <option value="future">Future Trends</option>
-                <option value="other">Other / General</option>
-              </select>
-            </div>
+                <div style="margin-top: 1rem;">
+                  <label for="topic" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Topic Category *</label>
+                  <select id="topic" name="topic" class="browser-default" required>
+                    <option value="" disabled selected>Select a topic...</option>
+                    <option value="officiating">Officiating &amp; VAR</option>
+                    <option value="tennis">Court Systems &amp; Hawkeye</option>
+                    <option value="medical">Medical &amp; Orthopedics</option>
+                    <option value="future">Future Trends</option>
+                    <option value="other">Other / General</option>
+                  </select>
+                </div>
 
-            <div style="margin-top: 1rem;">
-              <label for="question" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Your Question *</label>
-              <textarea id="question" name="question" rows="4" placeholder="Describe your question in detail..." required></textarea>
-            </div>
+                <div style="margin-top: 1rem;">
+                  <label for="question" style="display: block; font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.3rem;">Your Question *</label>
+                  <textarea id="question" name="question" rows="4" placeholder="Describe your question in detail..." required></textarea>
+                </div>
 
-            <div style="text-align: center; margin-top: 1.5rem;">
-              <button type="submit" class="btn-hud btn-green" style="width: 100%; max-width: 300px;">Submit Inquiry</button>
-            </div>
-          </fieldset>
-        </form>
-      </div>
-    </li>
-  </ul>
-</section>
-<!-- end new collapsible section -->
+                <div style="text-align: center; margin-top: 1.5rem;">
+                  <button type="submit" class="btn-hud btn-green" style="width: 100%; max-width: 300px;">Submit Inquiry</button>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </li>
+      </ul>
+    </section>
   </main>
-  <!-- Script to Auto-Expand Accordions When Jump Links Are Clicked -->
+
+<!-- Scroll to Top Button -->
+<a href="#top" class="scroll-to-top-btn" aria-label="Scroll to top">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</a>
+
+  <footer style="background-color: rgb(10, 16, 32);" class="page-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col l6 s12">
+    <div class="footer-copyright">
+      <div class="container">
+© 2026 AI in Sports Research Lab | Miami University, Oxford, OH      </div>
+    </div>
+    </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script>
+    $(document).ready(function() {
+      $('.collapsible').collapsible();
+    });
+
+    // Auto-Expand Accordions When Jump Links Are Clicked
     function openTargetAccordion() {
       const hash = window.location.hash;
       if (hash) {
@@ -441,61 +529,65 @@ class="material-icons">menu</i></a>
     }
     window.addEventListener('hashchange', openTargetAccordion);
     window.addEventListener('DOMContentLoaded', openTargetAccordion);
+
+    // Working Live & Submit Search Filter for FAQ Items
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchForm = document.getElementById('faq-search-form');
+      const searchInput = document.getElementById('faq-search');
+      const clearBtn = document.getElementById('faq-clear-btn');
+      const statusText = document.getElementById('search-status');
+      const faqItems = document.querySelectorAll('details.faq-item');
+
+      function filterFAQs(scrollToResults) {
+        const query = searchInput.value.trim().toLowerCase();
+        let matchCount = 0;
+
+        faqItems.forEach(function(item) {
+          const text = item.textContent.toLowerCase();
+          if (query === '' || text.includes(query)) {
+            item.style.display = '';
+            if (query !== '') {
+              item.open = true;
+            }
+            matchCount++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        if (query === '') {
+          statusText.textContent = '';
+          clearBtn.style.display = 'none';
+        } else {
+          clearBtn.style.display = 'inline-block';
+          statusText.textContent = matchCount === 0
+            ? `No FAQs matched "${searchInput.value.trim()}". Try another keyword.`
+            : `Showing ${matchCount} matching FAQ${matchCount === 1 ? '' : 's'}.`;
+
+          if (scrollToResults && matchCount > 0) {
+            document.getElementById('faqs').scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      }
+
+      searchInput.addEventListener('input', function() {
+        filterFAQs(false);
+      });
+
+      searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        filterFAQs(true);
+      });
+
+      clearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        filterFAQs(false);
+        searchInput.focus();
+      });
+    });
   </script>
-<footer style="background-color: rgb(10, 16, 32);" class="page-footer">
-          <div class="container">
-            <div class="row">
-              <div class="col l6 s12">
-                <h5 class="white-text">AI in Sports</h5>
-                <p class="grey-text text-lighten-4">Access our other pages here.</p>
-              </div>
-              <div class="col l4 offset-l2 s12">
-                <h5 class="white-text">Links</h5>
-                <!-- Added -->
-        <table>
-        <thead>
-          <tr>
-              <th>Page</th>
-              <th>Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Home</td>
-            <td><a class="grey-text text-lighten-3" href="index.html">Click here</a></td>
-          </tr>
-          <tr>
-            <td>Information</td>
-            <td><a class="grey-text text-lighten-3" href="info.html">Click here</a></td>
-          </tr>
-          <tr>
-            <td>About Us</td>
-            <td><a class="grey-text text-lighten-3" href="about.html">Click here</a></td>
-          </tr>
-          <tr>
-              <td>Contact Us</td>
-              <td><a class="grey-text text-lighten-3" href="contact.html">Click here</a></td>
-          </tr>
-        </tbody>
-      </table>
-             <!-- Added -->
-              </div>
-            </div>
-          </div>
-          <div class="footer-copyright">
-            <div class="container">
-            © 2026 AI in Sports
-            <a class="grey-text text-lighten-4 right" href="#!">More Links</a>
-            </div>
-          </div>
-        </footer>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-<script>
-  $(document).ready(function(){
-    $('.collapsible').collapsible();
-  });
-</script>
 </body>
 
 </html>
+
+
